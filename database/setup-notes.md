@@ -38,6 +38,14 @@ On **Development** startup, `DatabaseInitializer`:
 4. Seeds sample **products** and **customers** if tables are empty
 5. Seeds default **CompanySettings** row (`Id = 1`) via EF `HasData` in the initial migration
 
+## Multi-tenant query filters
+
+`SmeErpDbContext` applies **global query filters** on `Product`, `Customer`, `Quotation`, and `QuotationLine` scoped to the signed-in user's `company_id` claim (from `ApplicationUser.CompanyId`).
+
+- When **no** company is resolved (`ICurrentUserService.CompanyId` is null), filters are **disabled** so design-time tools and startup seeding can see all rows. `DatabaseInitializer` still uses `IgnoreQueryFilters()` when checking seed state.
+- Design-time migrations use `SmeErpDbContextFactory` with `DesignTimeCurrentUserService` (no tenant).
+- After deploying this migration, users should **sign out and sign in again** so `company_id` claims are refreshed on the cookie.
+
 ## Schema overview
 
 | Table | Notes |

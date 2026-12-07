@@ -89,6 +89,7 @@ public class RegisterModel : PageModel
         var user = new ApplicationUser
         {
             DisplayName = Input.DisplayName.Trim(),
+            CompanyId = SeedConstants.CompanySettingsId,
         };
 
         await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);

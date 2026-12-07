@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using SmeErp.Application.Abstractions.Identity;
 using SmeErp.Application.Abstractions.Persistence;
 using SmeErp.Infrastructure.Identity;
 using SmeErp.Infrastructure.Persistence;
@@ -16,6 +17,9 @@ public static class DependencyInjection
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
+        services.AddHttpContextAccessor();
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
 
         services.AddDbContext<SmeErpDbContext>(options =>
             options.UseSqlServer(connectionString));
@@ -32,6 +36,8 @@ public static class DependencyInjection
             })
             .AddEntityFrameworkStores<SmeErpDbContext>()
             .AddDefaultTokenProviders();
+
+        services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ApplicationUserClaimsPrincipalFactory>();
 
         services.ConfigureApplicationCookie(options =>
         {

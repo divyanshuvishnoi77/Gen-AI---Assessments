@@ -4,6 +4,7 @@ namespace SmeErp.Domain.Entities;
 
 public class Quotation : BaseEntity
 {
+    public int CompanyId { get; set; }
     public string QuotationNumber { get; set; } = string.Empty;
     public int CustomerId { get; set; }
     public Customer Customer { get; set; } = null!;

@@ -53,12 +53,27 @@ Trimmed **Core** implementation of a small-business ERP focused on products, cus
    dotnet run --project src/SmeErp.Web
    ```
 
-5. Sign in at `/Identity/Account/Login` with seeded users (after `Seed:UserPassword` is set):
+5. Sign in with seeded users (after `Seed:UserPassword` is set):
 
    | Email | Role |
    |-------|------|
    | `admin@smecorp.local` | Administrator |
    | `staff@smecorp.local` | Staff |
+
+   Use the same value for `Seed:UserPassword` as the password when signing in (password policy: 8+ chars, upper, lower, digit).
+
+## Authentication
+
+| Page | URL |
+|------|-----|
+| Login | `/Identity/Account/Login` |
+| Register | `/Identity/Account/Register` (Development only) |
+| Dashboard (signed-in) | `/Dashboard` |
+
+- **Login / logout:** Branded Razor Pages integrated with the site layout; successful login redirects to **Dashboard**.
+- **Seeded users:** Created on startup when `Seed:UserPassword` is configured (see step 3 above).
+- **Register:** `Auth:AllowRegistration` is `true` in Development (`appsettings.Development.json`) and `false` in base `appsettings.json` for production-style configs. New accounts receive the **Staff** role automatically in Development.
+- **Authorization:** `DashboardController` requires sign-in; **Home** remains public.
 
 ## Branch workflow (assessment rubric)
 
@@ -74,6 +89,7 @@ Active agent branch: `cursor/c1-sme-erp`.
 - [x] Domain entities (products, customers, quotations, settings)
 - [x] EF Core migration + seed data (catalog + default company settings)
 - [x] ASP.NET Identity wiring (users seeded when `Seed:UserPassword` is configured)
+- [x] Login / logout / Register (dev) + Dashboard placeholder
 - [ ] Products / customers UI
 - [ ] Quotations workflow + PDF
 - [ ] Settings UI, global search, dashboard KPIs

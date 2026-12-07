@@ -48,6 +48,68 @@ On **Development** startup, `DatabaseInitializer`:
 | `CompanySettings` | Singleton company profile, terms, primary color, default tax % |
 | ASP.NET Identity tables | `ApplicationUser` extends `IdentityUser` with `DisplayName` |
 
+## Troubleshooting
+
+### "Connection refused: getsockopt" or "Communications link failure"
+
+These messages usually mean the **client is talking to the wrong database engine or port**, not that the app is broken.
+
+- This project uses **SQL Server** (EF Core 6 + LocalDB). It does **not** use MySQL, MariaDB, or PostgreSQL.
+- Connecting with a **MySQL** driver (common default port **3306**), wrong host, or a generic "SME ERP" data source without SQL Server will produce connection refused / communications link failures.
+- Use a **SQL Server** client (SSMS, Azure Data Studio with SQL Server, or `sqlcmd`). Do not point MySQL Workbench or a MySQL JDBC/ODBC driver at this app.
+
+### Verify LocalDB (Windows)
+
+From **Developer PowerShell** or **cmd**:
+
+```text
+sqllocaldb info
+sqllocaldb start MSSQLLocalDB
+sqllocaldb info MSSQLLocalDB
+```
+
+Install LocalDB via the [SQL Server Express LocalDB](https://learn.microsoft.com/sql/database-engine/configure-windows/sql-server-express-localdb) workload (Visual Studio **ASP.NET and web development** workload includes it).
+
+### SSMS / Azure Data Studio
+
+After you create the database with EF (see below):
+
+| Setting | Value |
+|--------|--------|
+| Server | `(localdb)\MSSQLLocalDB` |
+| Authentication | Windows |
+| Database | `SmeErp_Dev` |
+
+`appsettings.json` uses `(localdb)\mssqllocaldb`; that is the same LocalDB instance (name is case-insensitive).
+
+### Recommended path (no external DB tool required)
+
+1. Set `Seed:UserPassword` via User Secrets (see root `README.md`).
+2. From the repo root:
+
+   ```bash
+   dotnet ef database update --project src/SmeErp.Infrastructure --startup-project src/SmeErp.Web
+   dotnet run --project src/SmeErp.Web
+   ```
+
+3. In **Development**, startup also runs migrations and seed via `DatabaseInitializer` — step 2 is enough if LocalDB is running.
+
+### Optional: Docker SQL Server instead of LocalDB
+
+Override `ConnectionStrings:DefaultConnection` (User Secrets or `appsettings.Development.json`):
+
+```json
+"Server=localhost,1433;Database=SmeErp_Dev;User Id=sa;Password=YOUR_SA_PASSWORD;TrustServerCertificate=True;MultipleActiveResultSets=true"
+```
+
+Run a container (example):
+
+```bash
+docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=YOUR_SA_PASSWORD" -p 1433:1433 -d mcr.microsoft.com/mssql/server:2022-latest
+```
+
+Then run `dotnet ef database update` with the updated connection string. Never commit real passwords.
+
 ## Linux / CI
 
 This agent environment generated migrations without applying them to a live SQL Server instance. Use Docker SQL Server or a remote instance by changing `DefaultConnection` before `database update`.

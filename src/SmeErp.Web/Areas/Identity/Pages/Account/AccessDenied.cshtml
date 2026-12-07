@@ -1,0 +1,15 @@
+@page
+@model SmeErp.Web.Areas.Identity.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Access denied";
+}
+
+<div class="auth-shell">
+    <div class="auth-card shadow-sm text-center">
+        <div class="auth-card-body">
+            <h1 class="h4">Access denied</h1>
+            <p class="text-muted">You do not have permission to view this page.</p>
+            <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Go home</a>
+        </div>
+    </div>
+</div>

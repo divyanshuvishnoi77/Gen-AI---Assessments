@@ -1,0 +1,46 @@
+@page
+@model SmeErp.Web.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<div class="auth-shell">
+    <div class="auth-card shadow-sm">
+        <div class="auth-card-header">
+            <span class="auth-badge">SME ERP</span>
+            <h1 class="h4 mb-1">Sign in</h1>
+            <p class="text-muted small mb-0">Inventory &amp; quotations for your team</p>
+        </div>
+        <div class="auth-card-body">
+            <form id="account" method="post" asp-route-returnUrl="@Model.ReturnUrl" novalidate>
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+                <div class="mb-3">
+                    <label asp-for="Input.Email" class="form-label"></label>
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Input.Password" class="form-label"></label>
+                    <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" asp-for="Input.RememberMe" />
+                    <label class="form-check-label" asp-for="Input.RememberMe"></label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Sign in</button>
+            </form>
+            @if (ViewData["AllowRegistration"] as bool? == true)
+            {
+                <p class="small text-center text-muted mt-3 mb-0">
+                    No account?
+                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Create one</a>
+                </p>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

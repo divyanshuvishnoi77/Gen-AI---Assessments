@@ -1,1 +1,101 @@
-# Gen-AI---Assessments
+# SME ERP — Inventory Management (Assessment)
+
+Trimmed **Core** implementation of a small-business ERP focused on products, customers, quotations, and company settings. Built with **Clean Architecture** on **ASP.NET Core 6**, **EF Core 6**, and **SQL Server** (LocalDB).
+
+## Repository structure
+
+| Path | Purpose |
+|------|---------|
+| `src/SmeErp.Domain` | Entities and domain enums |
+| `src/SmeErp.Application` | Application contracts, `ServiceResult<T>` |
+| `src/SmeErp.Infrastructure` | EF Core, Identity, migrations, seed |
+| `src/SmeErp.Shared` | Shared constants |
+| `src/SmeErp.Web` | Razor MVC + Identity UI |
+| `tests/SmeErp.Application.Tests` | xUnit tests (expanded in later milestones) |
+| `database/setup-notes.md` | Database setup and migrations |
+
+## Prerequisites
+
+- [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0)
+- SQL Server **LocalDB** (included with Visual Studio on Windows) or SQL Server Express / Docker
+
+## Quick start
+
+1. Clone and restore:
+
+   ```bash
+   git clone https://github.com/divyanshuvishnoi77/Gen-AI---Assessments.git
+   cd Gen-AI---Assessments
+   dotnet restore
+   ```
+
+2. Configure the connection string in `src/SmeErp.Web/appsettings.json` (default uses LocalDB):
+
+   ```json
+   "ConnectionStrings": {
+     "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=SmeErp_Dev;Trusted_Connection=True;MultipleActiveResultSets=true"
+   }
+   ```
+
+3. **User Secrets** (recommended for seed passwords — never commit real passwords):
+
+   ```bash
+   cd src/SmeErp.Web
+   dotnet user-secrets set "Seed:UserPassword" "<your-dev-password>"
+   ```
+
+   Optional override for the same key in `appsettings.Development.json` (gitignored patterns apply to local overrides).
+
+4. Apply migrations and run (Development applies migrations and seed on startup):
+
+   ```bash
+   dotnet ef database update --project src/SmeErp.Infrastructure --startup-project src/SmeErp.Web
+   dotnet run --project src/SmeErp.Web
+   ```
+
+5. Sign in with seeded users (after `Seed:UserPassword` is set):
+
+   | Email | Role |
+   |-------|------|
+   | `admin@smecorp.local` | Administrator |
+   | `staff@smecorp.local` | Staff |
+
+   Use the same value for `Seed:UserPassword` as the password when signing in (password policy: 8+ chars, upper, lower, digit).
+
+## Authentication
+
+| Page | URL |
+|------|-----|
+| Login | `/Identity/Account/Login` |
+| Register | `/Identity/Account/Register` (Development only) |
+| Dashboard (signed-in) | `/Dashboard` |
+
+- **Login / logout:** Branded Razor Pages integrated with the site layout; successful login redirects to **Dashboard**.
+- **Seeded users:** Created on startup when `Seed:UserPassword` is configured (see step 3 above).
+- **Register:** `Auth:AllowRegistration` is `true` in Development (`appsettings.Development.json`) and `false` in base `appsettings.json` for production-style configs. New accounts receive the **Staff** role automatically in Development.
+- **Authorization:** Fallback policy requires an authenticated user; **`[AllowAnonymous]`** on **Home** and Identity account pages (Login/Register). **Dashboard** and future business modules require sign-in.
+- **Tenant foundation:** Users and catalog entities carry **`CompanyId`** (demo company `1`). `ICurrentUserService` exposes user id, email, display name, company, and roles. EF **query filters** scope tenant data when `company_id` is on the auth cookie (sign in again after migrating).
+
+## Branch workflow (assessment rubric)
+
+- `main` — stable submission line
+- `dev` — integration branch
+- `feature/*` — short-lived feature work merged into `dev`, then promoted to `main`
+
+Active agent branch: `cursor/c1-sme-erp`.
+
+## Status (session 1)
+
+- [x] Solution scaffold (Clean Architecture)
+- [x] Domain entities (products, customers, quotations, settings)
+- [x] EF Core migration + seed data (catalog + default company settings)
+- [x] ASP.NET Identity wiring (users seeded when `Seed:UserPassword` is configured)
+- [x] Login / logout / Register (dev) + Dashboard placeholder
+- [ ] Products / customers UI
+- [ ] Quotations workflow + PDF
+- [ ] Settings UI, global search, dashboard KPIs
+- [ ] Two xUnit tests + `test-results.md`
+
+## License
+
+Assessment submission — see course instructions.

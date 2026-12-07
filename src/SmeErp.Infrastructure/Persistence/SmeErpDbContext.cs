@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using SmeErp.Application.Abstractions.Identity;
 using SmeErp.Application.Abstractions.Persistence;
 using SmeErp.Domain.Entities;
 using SmeErp.Infrastructure.Identity;
@@ -9,9 +10,14 @@ namespace SmeErp.Infrastructure.Persistence;
 
 public class SmeErpDbContext : IdentityDbContext<ApplicationUser>, IApplicationDbContext
 {
-    public SmeErpDbContext(DbContextOptions<SmeErpDbContext> options)
+    private readonly ICurrentUserService _currentUser;
+
+    public SmeErpDbContext(
+        DbContextOptions<SmeErpDbContext> options,
+        ICurrentUserService currentUser)
         : base(options)
     {
+        _currentUser = currentUser;
     }
 
     public DbSet<Product> Products => Set<Product>();
@@ -26,21 +32,23 @@ public class SmeErpDbContext : IdentityDbContext<ApplicationUser>, IApplicationD
 
         builder.Entity<Product>(entity =>
         {
-            entity.HasIndex(p => p.Sku).IsUnique();
+            entity.HasIndex(p => new { p.CompanyId, p.Sku }).IsUnique();
             entity.Property(p => p.UnitPrice).HasPrecision(18, 2);
             entity.Property(p => p.Name).HasMaxLength(200);
             entity.Property(p => p.Sku).HasMaxLength(50);
+            entity.HasQueryFilter(p => !_currentUser.CompanyId.HasValue || p.CompanyId == _currentUser.CompanyId);
         });
 
         builder.Entity<Customer>(entity =>
         {
             entity.Property(c => c.Name).HasMaxLength(200);
             entity.Property(c => c.Email).HasMaxLength(256);
+            entity.HasQueryFilter(c => !_currentUser.CompanyId.HasValue || c.CompanyId == _currentUser.CompanyId);
         });
 
         builder.Entity<Quotation>(entity =>
         {
-            entity.HasIndex(q => q.QuotationNumber).IsUnique();
+            entity.HasIndex(q => new { q.CompanyId, q.QuotationNumber }).IsUnique();
             entity.Property(q => q.QuotationNumber).HasMaxLength(32);
             entity.Property(q => q.Subtotal).HasPrecision(18, 2);
             entity.Property(q => q.TaxPercent).HasPrecision(5, 2);
@@ -50,6 +58,7 @@ public class SmeErpDbContext : IdentityDbContext<ApplicationUser>, IApplicationD
                 .WithMany()
                 .HasForeignKey(q => q.CustomerId)
                 .OnDelete(DeleteBehavior.Restrict);
+            entity.HasQueryFilter(q => !_currentUser.CompanyId.HasValue || q.CompanyId == _currentUser.CompanyId);
         });
 
         builder.Entity<QuotationLine>(entity =>
@@ -64,6 +73,8 @@ public class SmeErpDbContext : IdentityDbContext<ApplicationUser>, IApplicationD
                 .WithMany()
                 .HasForeignKey(l => l.ProductId)
                 .OnDelete(DeleteBehavior.Restrict);
+            entity.HasQueryFilter(l =>
+                !_currentUser.CompanyId.HasValue || l.Quotation.CompanyId == _currentUser.CompanyId);
         });
 
         builder.Entity<CompanySettings>(entity =>

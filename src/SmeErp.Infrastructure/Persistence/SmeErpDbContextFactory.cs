@@ -10,6 +10,6 @@ public class SmeErpDbContextFactory : IDesignTimeDbContextFactory<SmeErpDbContex
         var optionsBuilder = new DbContextOptionsBuilder<SmeErpDbContext>();
         optionsBuilder.UseSqlServer(
             "Server=(localdb)\\mssqllocaldb;Database=SmeErp_Dev;Trusted_Connection=True;MultipleActiveResultSets=true");
-        return new SmeErpDbContext(optionsBuilder.Options);
+        return new SmeErpDbContext(optionsBuilder.Options, new DesignTimeCurrentUserService());
     }
 }

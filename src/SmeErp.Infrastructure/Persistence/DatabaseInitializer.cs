@@ -87,6 +87,7 @@ public static class DatabaseInitializer
             Email = email,
             EmailConfirmed = true,
             DisplayName = displayName,
+            CompanyId = SeedConstants.CompanySettingsId,
         };
         var result = await userManager.CreateAsync(user, password);
         if (!result.Succeeded)
@@ -104,18 +105,20 @@ public static class DatabaseInitializer
         ILogger logger,
         CancellationToken cancellationToken)
     {
-        if (await context.Products.AnyAsync(cancellationToken))
+        if (await context.Products.IgnoreQueryFilters().AnyAsync(cancellationToken))
         {
             return;
         }
 
         logger.LogInformation("Seeding sample products and customers.");
 
+        var companyId = SeedConstants.CompanySettingsId;
         var now = DateTime.UtcNow;
         var products = new[]
         {
             new Product
             {
+                CompanyId = companyId,
                 Sku = "SKU-1001",
                 Name = "Industrial Bolt M12",
                 UnitPrice = 12.50m,
@@ -124,6 +127,7 @@ public static class DatabaseInitializer
             },
             new Product
             {
+                CompanyId = companyId,
                 Sku = "SKU-1002",
                 Name = "Steel Plate 2mm",
                 UnitPrice = 89.00m,
@@ -132,6 +136,7 @@ public static class DatabaseInitializer
             },
             new Product
             {
+                CompanyId = companyId,
                 Sku = "SKU-1003",
                 Name = "Hydraulic Pump 5HP",
                 UnitPrice = 14500.00m,
@@ -144,6 +149,7 @@ public static class DatabaseInitializer
         context.Customers.AddRange(
             new Customer
             {
+                CompanyId = companyId,
                 Name = "Acme Manufacturing",
                 Email = "procurement@acme.example",
                 Phone = "+91-98-7654-3210",
@@ -153,6 +159,7 @@ public static class DatabaseInitializer
             },
             new Customer
             {
+                CompanyId = companyId,
                 Name = "Bright Retailers",
                 Email = "orders@bright.example",
                 Phone = "+91-99-1122-3344",

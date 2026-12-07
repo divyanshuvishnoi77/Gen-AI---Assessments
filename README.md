@@ -1,1 +1,84 @@
-# Gen-AI---Assessments
+# SME ERP — Inventory Management (Assessment)
+
+Trimmed **Core** implementation of a small-business ERP focused on products, customers, quotations, and company settings. Built with **Clean Architecture** on **ASP.NET Core 6**, **EF Core 6**, and **SQL Server** (LocalDB).
+
+## Repository structure
+
+| Path | Purpose |
+|------|---------|
+| `src/SmeErp.Domain` | Entities and domain enums |
+| `src/SmeErp.Application` | Application contracts, `ServiceResult<T>` |
+| `src/SmeErp.Infrastructure` | EF Core, Identity, migrations, seed |
+| `src/SmeErp.Shared` | Shared constants |
+| `src/SmeErp.Web` | Razor MVC + Identity UI |
+| `tests/SmeErp.Application.Tests` | xUnit tests (expanded in later milestones) |
+| `database/setup-notes.md` | Database setup and migrations |
+
+## Prerequisites
+
+- [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0)
+- SQL Server **LocalDB** (included with Visual Studio on Windows) or SQL Server Express / Docker
+
+## Quick start
+
+1. Clone and restore:
+
+   ```bash
+   git clone https://github.com/divyanshuvishnoi77/Gen-AI---Assessments.git
+   cd Gen-AI---Assessments
+   dotnet restore
+   ```
+
+2. Configure the connection string in `src/SmeErp.Web/appsettings.json` (default uses LocalDB):
+
+   ```json
+   "ConnectionStrings": {
+     "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=SmeErp_Dev;Trusted_Connection=True;MultipleActiveResultSets=true"
+   }
+   ```
+
+3. **User Secrets** (recommended for seed passwords — never commit real passwords):
+
+   ```bash
+   cd src/SmeErp.Web
+   dotnet user-secrets set "Seed:UserPassword" "<your-dev-password>"
+   ```
+
+   Optional override for the same key in `appsettings.Development.json` (gitignored patterns apply to local overrides).
+
+4. Apply migrations and run (Development applies migrations and seed on startup):
+
+   ```bash
+   dotnet ef database update --project src/SmeErp.Infrastructure --startup-project src/SmeErp.Web
+   dotnet run --project src/SmeErp.Web
+   ```
+
+5. Sign in at `/Identity/Account/Login` with seeded users (after `Seed:UserPassword` is set):
+
+   | Email | Role |
+   |-------|------|
+   | `admin@smecorp.local` | Administrator |
+   | `staff@smecorp.local` | Staff |
+
+## Branch workflow (assessment rubric)
+
+- `main` — stable submission line
+- `dev` — integration branch
+- `feature/*` — short-lived feature work merged into `dev`, then promoted to `main`
+
+Active agent branch: `cursor/c1-sme-erp`.
+
+## Status (session 1)
+
+- [x] Solution scaffold (Clean Architecture)
+- [x] Domain entities (products, customers, quotations, settings)
+- [x] EF Core migration + seed data (catalog + default company settings)
+- [x] ASP.NET Identity wiring (users seeded when `Seed:UserPassword` is configured)
+- [ ] Products / customers UI
+- [ ] Quotations workflow + PDF
+- [ ] Settings UI, global search, dashboard KPIs
+- [ ] Two xUnit tests + `test-results.md`
+
+## License
+
+Assessment submission — see course instructions.

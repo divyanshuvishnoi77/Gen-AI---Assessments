@@ -73,7 +73,8 @@ Trimmed **Core** implementation of a small-business ERP focused on products, cus
 - **Login / logout:** Branded Razor Pages integrated with the site layout; successful login redirects to **Dashboard**.
 - **Seeded users:** Created on startup when `Seed:UserPassword` is configured (see step 3 above).
 - **Register:** `Auth:AllowRegistration` is `true` in Development (`appsettings.Development.json`) and `false` in base `appsettings.json` for production-style configs. New accounts receive the **Staff** role automatically in Development.
-- **Authorization:** `DashboardController` requires sign-in; **Home** remains public.
+- **Authorization:** Fallback policy requires an authenticated user; **`[AllowAnonymous]`** on **Home** and Identity account pages (Login/Register). **Dashboard** and future business modules require sign-in.
+- **Tenant foundation:** Users and catalog entities carry **`CompanyId`** (demo company `1`). `ICurrentUserService` exposes user id, email, display name, company, and roles. EF **query filters** scope tenant data when `company_id` is on the auth cookie (sign in again after migrating).
 
 ## Branch workflow (assessment rubric)
 

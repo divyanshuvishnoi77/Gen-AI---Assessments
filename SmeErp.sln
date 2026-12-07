@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{FBDF5DFE-515D-4DC6-9A95-3EE29E6BF5BF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmeErp.Domain", "src\SmeErp.Domain\SmeErp.Domain.csproj", "{B2BD00F2-C9E6-45B1-995F-A45D7FB1F1FB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmeErp.Application", "src\SmeErp.Application\SmeErp.Application.csproj", "{E3F9BDA4-D31E-4A04-8660-A1EA514E9F63}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmeErp.Infrastructure", "src\SmeErp.Infrastructure\SmeErp.Infrastructure.csproj", "{A1C23E8E-C684-4D8A-8306-7873E8B596CE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmeErp.Shared", "src\SmeErp.Shared\SmeErp.Shared.csproj", "{D34A1C58-24D1-496A-92E3-787752714A3B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmeErp.Web", "src\SmeErp.Web\SmeErp.Web.csproj", "{986593A8-5FF0-4863-9097-24FB0E811C02}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{706E5134-FE04-47F5-AAFD-740507E49D17}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmeErp.Application.Tests", "tests\SmeErp.Application.Tests\SmeErp.Application.Tests.csproj", "{33F9EF0A-64F9-4BE3-B214-A12323F5EF98}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B2BD00F2-C9E6-45B1-995F-A45D7FB1F1FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B2BD00F2-C9E6-45B1-995F-A45D7FB1F1FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B2BD00F2-C9E6-45B1-995F-A45D7FB1F1FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B2BD00F2-C9E6-45B1-995F-A45D7FB1F1FB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E3F9BDA4-D31E-4A04-8660-A1EA514E9F63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3F9BDA4-D31E-4A04-8660-A1EA514E9F63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3F9BDA4-D31E-4A04-8660-A1EA514E9F63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E3F9BDA4-D31E-4A04-8660-A1EA514E9F63}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1C23E8E-C684-4D8A-8306-7873E8B596CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1C23E8E-C684-4D8A-8306-7873E8B596CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1C23E8E-C684-4D8A-8306-7873E8B596CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1C23E8E-C684-4D8A-8306-7873E8B596CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D34A1C58-24D1-496A-92E3-787752714A3B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D34A1C58-24D1-496A-92E3-787752714A3B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D34A1C58-24D1-496A-92E3-787752714A3B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D34A1C58-24D1-496A-92E3-787752714A3B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{986593A8-5FF0-4863-9097-24FB0E811C02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{986593A8-5FF0-4863-9097-24FB0E811C02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{986593A8-5FF0-4863-9097-24FB0E811C02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{986593A8-5FF0-4863-9097-24FB0E811C02}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33F9EF0A-64F9-4BE3-B214-A12323F5EF98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33F9EF0A-64F9-4BE3-B214-A12323F5EF98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33F9EF0A-64F9-4BE3-B214-A12323F5EF98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33F9EF0A-64F9-4BE3-B214-A12323F5EF98}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B2BD00F2-C9E6-45B1-995F-A45D7FB1F1FB} = {FBDF5DFE-515D-4DC6-9A95-3EE29E6BF5BF}
+		{E3F9BDA4-D31E-4A04-8660-A1EA514E9F63} = {FBDF5DFE-515D-4DC6-9A95-3EE29E6BF5BF}
+		{A1C23E8E-C684-4D8A-8306-7873E8B596CE} = {FBDF5DFE-515D-4DC6-9A95-3EE29E6BF5BF}
+		{D34A1C58-24D1-496A-92E3-787752714A3B} = {FBDF5DFE-515D-4DC6-9A95-3EE29E6BF5BF}
+		{986593A8-5FF0-4863-9097-24FB0E811C02} = {FBDF5DFE-515D-4DC6-9A95-3EE29E6BF5BF}
+		{33F9EF0A-64F9-4BE3-B214-A12323F5EF98} = {706E5134-FE04-47F5-AAFD-740507E49D17}
+	EndGlobalSection
+EndGlobal

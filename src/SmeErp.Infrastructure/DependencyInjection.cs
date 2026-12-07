@@ -33,6 +33,13 @@ public static class DependencyInjection
             .AddEntityFrameworkStores<SmeErpDbContext>()
             .AddDefaultTokenProviders();
 
+        services.ConfigureApplicationCookie(options =>
+        {
+            options.LoginPath = "/Identity/Account/Login";
+            options.LogoutPath = "/Identity/Account/Logout";
+            options.AccessDeniedPath = "/Identity/Account/AccessDenied";
+        });
+
         return services;
     }
 }

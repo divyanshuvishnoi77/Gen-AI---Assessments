@@ -1,0 +1,70 @@
+@model SmeErp.Web.Models.Quotations.QuotationIndexViewModel
+@{
+    ViewData["Title"] = "Quotations";
+    var totalPages = Model.List.TotalCount == 0 ? 1 : (int)Math.Ceiling(Model.List.TotalCount / (double)Model.List.PageSize);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Quotations</h1>
+    <a class="btn btn-primary" asp-action="Create">New quotation</a>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Number</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th class="text-end">Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (!Model.List.Items.Any())
+        {
+            <tr><td colspan="6" class="text-muted">No quotations yet.</td></tr>
+        }
+        @foreach (var q in Model.List.Items)
+        {
+            <tr>
+                <td>@q.QuotationNumber</td>
+                <td>@q.CustomerName</td>
+                <td>@q.QuotationDateUtc.ToString("dd MMM yyyy")</td>
+                <td>@q.Status</td>
+                <td class="text-end">@q.TotalAmount.ToString("N2")</td>
+                <td class="text-end"><a asp-action="Details" asp-route-id="@q.Id">Details</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@if (totalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)">Previous</a>
+            </li>
+            <li class="page-item disabled"><span class="page-link">Page @Model.Page of @totalPages</span></li>
+            <li class="page-item @(Model.Page >= totalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
+}

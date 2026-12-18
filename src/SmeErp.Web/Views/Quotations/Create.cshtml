@@ -1,0 +1,113 @@
+@model SmeErp.Web.Models.Quotations.QuotationCreateViewModel
+@{
+    ViewData["Title"] = "New quotation";
+}
+
+<h1 class="h3 mb-3">New quotation</h1>
+
+<form asp-action="Create" method="post" id="quotation-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <label asp-for="CustomerId" class="form-label"></label>
+            <select asp-for="CustomerId" class="form-select" asp-items="@(new SelectList(Model.Customers, nameof(SmeErp.Web.Models.Quotations.CustomerOption.Id), nameof(SmeErp.Web.Models.Quotations.CustomerOption.Name)))">
+                <option value="">— Select customer —</option>
+            </select>
+            <span asp-validation-for="CustomerId" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="QuotationDate" class="form-label"></label>
+            <input asp-for="QuotationDate" class="form-control" type="date" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="ValidUntil" class="form-label"></label>
+            <input asp-for="ValidUntil" class="form-control" type="date" />
+        </div>
+        <div class="col-12">
+            <label asp-for="Notes" class="form-label"></label>
+            <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h5 mb-0">Line items</h2>
+        <button type="button" class="btn btn-sm btn-outline-primary" id="add-line">Add line</button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle" id="lines-table">
+            <thead class="table-light">
+                <tr>
+                    <th style="min-width: 220px">Product</th>
+                    <th class="text-end">Qty</th>
+                    <th class="text-end">Unit price</th>
+                    <th class="text-end">Disc %</th>
+                    <th class="text-end">GST %</th>
+                    <th class="text-end">Line total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="lines-body">
+            @for (var i = 0; i < Model.Lines.Count; i++)
+            {
+                <tr class="line-row" data-index="@i">
+                    <td>
+                        <select class="form-select product-select" name="Lines[@i].ProductId" data-field="product">
+                            <option value="0">— Product —</option>
+                            @foreach (var p in Model.Products)
+                            {
+                                <option value="@p.Id" data-price="@p.UnitPrice" data-gst="@p.GstPercent" selected="@(Model.Lines[i].ProductId == p.Id)">@p.Label</option>
+                            }
+                        </select>
+                    </td>
+                    <td><input class="form-control text-end qty-input" name="Lines[@i].Quantity" type="number" min="1" step="1" value="@Model.Lines[i].Quantity" data-field="qty" /></td>
+                    <td><input class="form-control text-end price-input" name="Lines[@i].UnitPrice" type="number" min="0" step="0.01" value="@Model.Lines[i].UnitPrice" data-field="price" /></td>
+                    <td><input class="form-control text-end disc-input" name="Lines[@i].DiscountPercent" type="number" min="0" max="100" step="0.01" value="@Model.Lines[i].DiscountPercent" data-field="disc" /></td>
+                    <td><input class="form-control text-end gst-input" name="Lines[@i].GstPercent" type="number" min="0" max="100" step="0.01" value="@Model.Lines[i].GstPercent" data-field="gst" /></td>
+                    <td class="text-end line-total fw-semibold">0.00</td>
+                    <td><button type="button" class="btn btn-sm btn-outline-danger remove-line" title="Remove">×</button></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card border-0 shadow-sm ms-auto mb-4" style="max-width: 360px;">
+        <div class="card-body" id="totals-preview">
+            <div class="d-flex justify-content-between"><span>Discount</span><span data-total="discount">0.00</span></div>
+            <div class="d-flex justify-content-between"><span>Subtotal (taxable)</span><span data-total="subtotal">0.00</span></div>
+            <div class="d-flex justify-content-between"><span>Tax</span><span data-total="tax">0.00</span></div>
+            <hr />
+            <div class="d-flex justify-content-between fw-semibold"><span>Total</span><span data-total="grand">0.00</span></div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save quotation</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>
+
+<template id="line-row-template">
+    <tr class="line-row">
+        <td>
+            <select class="form-select product-select" data-field="product">
+                <option value="0">— Product —</option>
+                @foreach (var p in Model.Products)
+                {
+                    <option value="@p.Id" data-price="@p.UnitPrice" data-gst="@p.GstPercent">@p.Label</option>
+                }
+            </select>
+        </td>
+        <td><input class="form-control text-end qty-input" type="number" min="1" step="1" value="1" data-field="qty" /></td>
+        <td><input class="form-control text-end price-input" type="number" min="0" step="0.01" value="0" data-field="price" /></td>
+        <td><input class="form-control text-end disc-input" type="number" min="0" max="100" step="0.01" value="0" data-field="disc" /></td>
+        <td><input class="form-control text-end gst-input" type="number" min="0" max="100" step="0.01" value="18" data-field="gst" /></td>
+        <td class="text-end line-total fw-semibold">0.00</td>
+        <td><button type="button" class="btn btn-sm btn-outline-danger remove-line" title="Remove">×</button></td>
+    </tr>
+</template>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/quotations-create.js" asp-append-version="true"></script>
+}

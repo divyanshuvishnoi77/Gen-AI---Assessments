@@ -5,10 +5,14 @@ using Microsoft.Extensions.DependencyInjection;
 using SmeErp.Application.Abstractions.Identity;
 using SmeErp.Application.Abstractions.Persistence;
 using SmeErp.Application.Catalog.Customers;
+using SmeErp.Application.Dashboard;
+using SmeErp.Application.Search;
 using SmeErp.Application.Catalog.Products;
 using SmeErp.Application.Quotations;
 using SmeErp.Application.Settings;
 using SmeErp.Infrastructure.Catalog;
+using SmeErp.Infrastructure.Dashboard;
+using SmeErp.Infrastructure.Search;
 using SmeErp.Infrastructure.Pdf;
 using SmeErp.Infrastructure.Quotations;
 using SmeErp.Infrastructure.Settings;
@@ -33,6 +37,8 @@ public static class DependencyInjection
         services.AddScoped<IQuotationService, QuotationService>();
         services.AddScoped<IQuotationPdfService, QuotationPdfService>();
         services.AddScoped<ICompanySettingsService, CompanySettingsService>();
+        services.AddScoped<ISearchService, SearchService>();
+        services.AddScoped<IDashboardService, DashboardService>();
 
         services.AddDbContext<SmeErpDbContext>(options =>
             options.UseSqlServer(connectionString));

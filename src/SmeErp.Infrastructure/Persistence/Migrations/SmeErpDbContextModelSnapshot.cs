@@ -191,8 +191,17 @@ namespace SmeErp.Infrastructure.Persistence.Migrations
                     b.Property<string>("Email")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("FooterText")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
                     b.Property<string>("Gstin")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
+                    b.Property<string>("Pan")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.Property<string>("Phone")
                         .HasColumnType("nvarchar(max)");
@@ -207,6 +216,14 @@ namespace SmeErp.Infrastructure.Persistence.Migrations
 
                     b.Property<string>("State")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Tagline")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Website")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.HasKey("Id");
 
@@ -223,11 +240,14 @@ namespace SmeErp.Infrastructure.Persistence.Migrations
                             DefaultQuotationTerms = "Prices valid for 15 days. Payment due within 30 days of acceptance.",
                             DefaultTaxPercent = 18m,
                             Email = "sales@smecorp.local",
+                            FooterText = "Thank you for your business.",
                             Gstin = "29ABCDE1234F1Z5",
                             Phone = "+91-80-1234-5678",
                             PostalCode = "560001",
-                            PrimaryColorHex = "#0d6efd",
-                            State = "Karnataka"
+                            PrimaryColorHex = "#0D6EFD",
+                            State = "Karnataka",
+                            Tagline = "Inventory & quotations for growing SMEs",
+                            Website = "https://www.smecorp.local"
                         });
                 });
 

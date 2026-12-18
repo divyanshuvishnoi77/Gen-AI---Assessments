@@ -89,23 +89,32 @@ public class SmeErpDbContext : IdentityDbContext<ApplicationUser>, IApplicationD
         {
             entity.HasKey(s => s.Id);
             entity.Property(s => s.CompanyName).HasMaxLength(200);
+            entity.Property(s => s.Tagline).HasMaxLength(200);
+            entity.Property(s => s.Gstin).HasMaxLength(15);
+            entity.Property(s => s.Pan).HasMaxLength(10);
+            entity.Property(s => s.FooterText).HasMaxLength(2000);
+            entity.Property(s => s.Website).HasMaxLength(500);
             entity.Property(s => s.PrimaryColorHex).HasMaxLength(7);
             entity.Property(s => s.DefaultTaxPercent).HasPrecision(5, 2);
             entity.HasData(new CompanySettings
             {
                 Id = SeedConstants.CompanySettingsId,
                 CompanyName = "SME Corp Pvt Ltd",
+                Tagline = "Inventory & quotations for growing SMEs",
                 AddressLine1 = "42 Industrial Estate",
                 City = "Bengaluru",
                 State = "Karnataka",
                 PostalCode = "560001",
                 Country = "India",
                 Gstin = "29ABCDE1234F1Z5",
+                Pan = null,
                 Phone = "+91-80-1234-5678",
                 Email = "sales@smecorp.local",
+                Website = "https://www.smecorp.local",
                 DefaultQuotationTerms =
                     "Prices valid for 15 days. Payment due within 30 days of acceptance.",
-                PrimaryColorHex = "#0d6efd",
+                FooterText = "Thank you for your business.",
+                PrimaryColorHex = "#0D6EFD",
                 DefaultTaxPercent = 18m,
             });
         });

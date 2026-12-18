@@ -36,6 +36,11 @@ public class SmeErpDbContext : IdentityDbContext<ApplicationUser>, IApplicationD
             entity.Property(p => p.UnitPrice).HasPrecision(18, 2);
             entity.Property(p => p.Name).HasMaxLength(200);
             entity.Property(p => p.Sku).HasMaxLength(50);
+            entity.Property(p => p.Barcode).HasMaxLength(64);
+            entity.Property(p => p.GstPercent).HasPrecision(5, 2);
+            entity.HasIndex(p => new { p.CompanyId, p.Barcode })
+                .IsUnique()
+                .HasFilter("[Barcode] IS NOT NULL");
             entity.HasQueryFilter(p => !_currentUser.CompanyId.HasValue || p.CompanyId == _currentUser.CompanyId);
         });
 

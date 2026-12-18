@@ -120,27 +120,33 @@ public static class DatabaseInitializer
             {
                 CompanyId = companyId,
                 Sku = "SKU-1001",
+                Barcode = "8901001001001",
                 Name = "Industrial Bolt M12",
                 UnitPrice = 12.50m,
                 QuantityOnHand = 500,
+                GstPercent = 18m,
                 CreatedAtUtc = now,
             },
             new Product
             {
                 CompanyId = companyId,
                 Sku = "SKU-1002",
+                Barcode = "8901001001002",
                 Name = "Steel Plate 2mm",
                 UnitPrice = 89.00m,
                 QuantityOnHand = 120,
+                GstPercent = 18m,
                 CreatedAtUtc = now,
             },
             new Product
             {
                 CompanyId = companyId,
                 Sku = "SKU-1003",
+                Barcode = "8901001001003",
                 Name = "Hydraulic Pump 5HP",
                 UnitPrice = 14500.00m,
                 QuantityOnHand = 8,
+                GstPercent = 18m,
                 CreatedAtUtc = now,
             },
         };

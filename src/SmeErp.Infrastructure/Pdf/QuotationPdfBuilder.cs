@@ -26,7 +26,11 @@ public static class QuotationPdfBuilder
                 page.Content().Element(c => RenderContent(c, settings, quotation, accent));
                 page.Footer().AlignCenter().Column(footer =>
                 {
-                    if (!string.IsNullOrWhiteSpace(settings.CompanyName))
+                    if (!string.IsNullOrWhiteSpace(settings.FooterText))
+                    {
+                        footer.Item().Text(settings.FooterText).FontSize(8).FontColor(Colors.Grey.Medium);
+                    }
+                    else if (!string.IsNullOrWhiteSpace(settings.CompanyName))
                     {
                         footer.Item().Text(settings.CompanyName).FontSize(8).FontColor(Colors.Grey.Medium);
                     }
@@ -58,6 +62,11 @@ public static class QuotationPdfBuilder
                 row.RelativeItem().Column(col =>
                 {
                     col.Item().Text(settings.CompanyName).FontSize(16).Bold().FontColor(Colors.White);
+                    if (!string.IsNullOrWhiteSpace(settings.Tagline))
+                    {
+                        col.Item().Text(settings.Tagline).FontSize(10).FontColor(Colors.White);
+                    }
+
                     col.Item().Text("Quotation").FontSize(11).FontColor(Colors.White);
                 });
                 row.ConstantItem(180).AlignRight().Column(col =>
@@ -85,6 +94,11 @@ public static class QuotationPdfBuilder
                     if (!string.IsNullOrWhiteSpace(settings.Gstin))
                     {
                         col.Item().Text($"GSTIN: {settings.Gstin}");
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(settings.Pan))
+                    {
+                        col.Item().Text($"PAN: {settings.Pan}");
                     }
 
                     if (!string.IsNullOrWhiteSpace(settings.Phone))

@@ -88,6 +88,21 @@ Data is scoped to the signed-in user's `CompanyId` (EF global query filters + se
 | `/Quotations` | List |
 | `/Quotations/Create` | Create with customer + line items |
 | `/Quotations/Details/{id}` | Detail view |
+| `/Quotations/DownloadPdf/{id}` | Branded PDF download (`application/pdf`) |
+
+**PDF export (QuestPDF):** Implemented in `Infrastructure/Pdf/` via `IQuotationPdfService`. Package **[QuestPDF 2024.10.0](https://www.nuget.org/packages/QuestPDF/)** targets `net6.0`. The library requires a license flag for non-production use: `QuestPDF.Settings.License = LicenseType.Community` is set in `QuotationPdfService` (Community tier per [QuestPDF licensing](https://www.questpdf.com/license.html) for organizations under the revenue threshold).
+
+Branding is loaded from the signed-in tenant’s `CompanySettings` row (`ICurrentUserService.CompanyId`) — no hardcoded company name or colors in the PDF layer:
+
+| Setting field | PDF usage |
+|---------------|-----------|
+| `CompanyName` | Header band, “From” block, page footer |
+| `AddressLine1`, `AddressLine2`, `City`, `State`, `PostalCode`, `Country` | Company address |
+| `Gstin`, `Phone`, `Email` | Company tax / contact |
+| `DefaultQuotationTerms` | Terms & conditions section |
+| `PrimaryColorHex` | Header band, table header row, totals box border (invalid/missing hex → Bootstrap-style blue fallback) |
+
+Customer billing (`Customer.BillingAddress`, `Customer.Gstin`) appears in the “Bill to” block. Company tagline, PAN, and separate invoice footer text are not on `CompanySettings` yet and are omitted until the Settings slice adds them.
 
 **Numbering:** `QTN-{yyyy}-{0000}` sequential per company and calendar year (e.g. `QTN-2026-0001`).
 
@@ -133,8 +148,8 @@ Active agent branch: `cursor/c1-sme-erp`.
 - [x] ASP.NET Identity wiring (users seeded when `Seed:UserPassword` is configured)
 - [x] Login / logout / Register (dev) + Dashboard placeholder
 - [x] Products / customers catalog (list, search, create/edit)
-- [x] Quotations create / list / detail (PDF deferred)
-- [ ] Quotation PDF export
+- [x] Quotations create / list / detail
+- [x] Quotation PDF export (QuestPDF, settings-driven branding)
 - [ ] Settings UI, global search, dashboard KPIs
 - [ ] Two xUnit tests + `test-results.md`
 

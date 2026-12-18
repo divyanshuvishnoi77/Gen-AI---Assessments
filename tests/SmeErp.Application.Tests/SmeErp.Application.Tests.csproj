@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\SmeErp.Application\SmeErp.Application.csproj" />
+    <ProjectReference Include="..\..\src\SmeErp.Infrastructure\SmeErp.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,84 @@
+@model SmeErp.Web.Models.Catalog.ProductIndexViewModel
+@{
+    ViewData["Title"] = "Products";
+    var totalPages = Model.List.TotalCount == 0 ? 1 : (int)Math.Ceiling(Model.List.TotalCount / (double)Model.List.PageSize);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Products</h1>
+    <a class="btn btn-primary" asp-action="Create">Add product</a>
+</div>
+
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success" role="alert">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+}
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input type="search" name="search" value="@Model.Search" class="form-control" placeholder="Search name, SKU, or barcode" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Clear</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>SKU</th>
+                <th>Barcode</th>
+                <th>Name</th>
+                <th class="text-end">Price</th>
+                <th class="text-end">Stock</th>
+                <th class="text-end">GST %</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (!Model.List.Items.Any())
+        {
+            <tr><td colspan="8" class="text-muted">No products found.</td></tr>
+        }
+        @foreach (var item in Model.List.Items)
+        {
+            <tr>
+                <td>@item.Sku</td>
+                <td>@(item.Barcode ?? "—")</td>
+                <td>@item.Name</td>
+                <td class="text-end">@item.UnitPrice.ToString("N2")</td>
+                <td class="text-end">@item.QuantityOnHand</td>
+                <td class="text-end">@item.GstPercent.ToString("N2")</td>
+                <td>@(item.IsActive ? "Active" : "Inactive")</td>
+                <td class="text-end"><a asp-action="Edit" asp-route-id="@item.Id">Edit</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@if (totalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)" asp-route-search="@Model.Search">Previous</a>
+            </li>
+            <li class="page-item disabled"><span class="page-link">Page @Model.Page of @totalPages (@Model.List.TotalCount items)</span></li>
+            <li class="page-item @(Model.Page >= totalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)" asp-route-search="@Model.Search">Next</a>
+            </li>
+        </ul>
+    </nav>
+}

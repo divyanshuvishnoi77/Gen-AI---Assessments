@@ -1,0 +1,11 @@
+@model SmeErp.Web.Models.Catalog.ProductFormViewModel
+@{
+    ViewData["Title"] = "Add product";
+}
+
+<h1 class="h3 mb-3">Add product</h1>
+<partial name="_ProductForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

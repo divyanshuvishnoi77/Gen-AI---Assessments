@@ -52,6 +52,8 @@ public sealed record QuotationDetailDto(
     string QuotationNumber,
     int CustomerId,
     string CustomerName,
+    string? CustomerBillingAddress,
+    string? CustomerGstin,
     DateTime QuotationDateUtc,
     DateTime? ValidUntilUtc,
     QuotationStatus Status,

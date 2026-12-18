@@ -218,6 +218,8 @@ public class QuotationService : IQuotationService
             quotation.QuotationNumber,
             quotation.CustomerId,
             quotation.Customer.Name,
+            quotation.Customer.BillingAddress,
+            quotation.Customer.Gstin,
             quotation.QuotationDateUtc,
             quotation.ValidUntilUtc,
             quotation.Status,

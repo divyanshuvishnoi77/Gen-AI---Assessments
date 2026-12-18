@@ -116,6 +116,26 @@ Customer billing (`Customer.BillingAddress`, `Customer.Gstin`) appears in the �
 | Line `TotalAmount` | `QuotationLine.TotalAmount` (was `LineTotal`) |
 | Header `TaxPercent` | removed — tax is sum of line taxes |
 
+## Company settings
+
+| URL | Purpose |
+|-----|---------|
+| `/Settings` | Company profile, tax ids, terms, brand color |
+
+**Access:** Any signed-in user can open **Settings**. Only the **Administrator** role can save changes (`admin@smecorp.local` after seed). **Staff** sees the same form **read-only** (fields disabled; POST is denied).
+
+**Fields:** Company name, tagline, address, GSTIN, PAN, phone, email, website, default quotation terms, PDF footer text, and `PrimaryColorHex`. Validation runs in `CompanySettingsValidator` (service layer); errors are shown on the form.
+
+**Branding:** `PrimaryColorHex` is exposed as CSS variable `--primary-color` via the `CompanyBranding` view component in `_Layout` (navbar, `.btn-primary`, `.text-accent`). Quotation PDFs use the same settings row (GSTIN, PAN, address, terms, footer, accent color).
+
+**Acceptance check (admin):** Sign in → **Settings** → change address and primary color → **Save** → reload any page (navbar/buttons match new color) → open a quotation **PDF** (address, color, PAN/footer if set).
+
+**Database:** Apply migration `AddCompanySettingsPanAndFooter` after pulling `dev`:
+
+```bash
+dotnet ef database update --project src/SmeErp.Infrastructure --startup-project src/SmeErp.Web
+```
+
 **Calculation** (`Application/Quotations/QuotationCalculator.cs`): per line — gross = qty × unit price; discount = gross × discount%; taxable = gross − discount; tax = taxable × GST%; line total = taxable + tax. Header — discount = Σ line discounts; subtotal = Σ taxable; tax = Σ line tax; total = subtotal + tax. Amounts rounded to **2 decimal places**, `MidpointRounding.AwayFromZero`. Create page JS preview uses the same rules.
 
 ## Authentication
@@ -150,7 +170,8 @@ Active agent branch: `cursor/c1-sme-erp`.
 - [x] Products / customers catalog (list, search, create/edit)
 - [x] Quotations create / list / detail
 - [x] Quotation PDF export (QuestPDF, settings-driven branding)
-- [ ] Settings UI, global search, dashboard KPIs
+- [x] Settings UI (company profile, GSTIN/PAN, terms/footer, brand color → UI + PDF)
+- [ ] Global search, dashboard KPIs
 - [ ] Two xUnit tests + `test-results.md`
 
 ## License

@@ -81,6 +81,28 @@ Trimmed **Core** implementation of a small-business ERP focused on products, cus
 
 Data is scoped to the signed-in user's `CompanyId` (EF global query filters + service layer).
 
+## Quotations
+
+| URL | Purpose |
+|-----|---------|
+| `/Quotations` | List |
+| `/Quotations/Create` | Create with customer + line items |
+| `/Quotations/Details/{id}` | Detail view |
+
+**Numbering:** `QTN-{yyyy}-{0000}` sequential per company and calendar year (e.g. `QTN-2026-0001`).
+
+**Field mapping (legacy → current):**
+
+| Spec | Entity |
+|------|--------|
+| `QuotationDate` | `Quotation.QuotationDateUtc` |
+| `SubTotal` | `Quotation.Subtotal` |
+| `TotalAmount` | `Quotation.TotalAmount` (was `Total`) |
+| Line `TotalAmount` | `QuotationLine.TotalAmount` (was `LineTotal`) |
+| Header `TaxPercent` | removed — tax is sum of line taxes |
+
+**Calculation** (`Application/Quotations/QuotationCalculator.cs`): per line — gross = qty × unit price; discount = gross × discount%; taxable = gross − discount; tax = taxable × GST%; line total = taxable + tax. Header — discount = Σ line discounts; subtotal = Σ taxable; tax = Σ line tax; total = subtotal + tax. Amounts rounded to **2 decimal places**, `MidpointRounding.AwayFromZero`. Create page JS preview uses the same rules.
+
 ## Authentication
 
 | Page | URL |
@@ -111,7 +133,8 @@ Active agent branch: `cursor/c1-sme-erp`.
 - [x] ASP.NET Identity wiring (users seeded when `Seed:UserPassword` is configured)
 - [x] Login / logout / Register (dev) + Dashboard placeholder
 - [x] Products / customers catalog (list, search, create/edit)
-- [ ] Quotations workflow + PDF
+- [x] Quotations create / list / detail (PDF deferred)
+- [ ] Quotation PDF export
 - [ ] Settings UI, global search, dashboard KPIs
 - [ ] Two xUnit tests + `test-results.md`
 

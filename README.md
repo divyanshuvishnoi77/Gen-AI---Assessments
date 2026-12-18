@@ -62,6 +62,25 @@ Trimmed **Core** implementation of a small-business ERP focused on products, cus
 
    Use the same value for `Seed:UserPassword` as the password when signing in (password policy: 8+ chars, upper, lower, digit).
 
+## Catalog
+
+| Area | URLs |
+|------|------|
+| Products list / search | `/Products` — filter by name, SKU, or barcode |
+| Product create / edit | `/Products/Create`, `/Products/Edit/{id}` |
+| Customers list | `/Customers` |
+| Customer create / edit | `/Customers/Create`, `/Customers/Edit/{id}` |
+
+**Product field mapping (spec → model):**
+
+| Spec | Domain field |
+|------|----------------|
+| Stock / current quantity | `Product.QuantityOnHand` |
+| GST % on product | `Product.GstPercent` (default 18 for seeded rows) |
+| Barcode | `Product.Barcode` (optional, unique per company when set) |
+
+Data is scoped to the signed-in user's `CompanyId` (EF global query filters + service layer).
+
 ## Authentication
 
 | Page | URL |
@@ -91,7 +110,7 @@ Active agent branch: `cursor/c1-sme-erp`.
 - [x] EF Core migration + seed data (catalog + default company settings)
 - [x] ASP.NET Identity wiring (users seeded when `Seed:UserPassword` is configured)
 - [x] Login / logout / Register (dev) + Dashboard placeholder
-- [ ] Products / customers UI
+- [x] Products / customers catalog (list, search, create/edit)
 - [ ] Quotations workflow + PDF
 - [ ] Settings UI, global search, dashboard KPIs
 - [ ] Two xUnit tests + `test-results.md`

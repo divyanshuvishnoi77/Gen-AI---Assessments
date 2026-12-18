@@ -116,6 +116,23 @@ Customer billing (`Customer.BillingAddress`, `Customer.Gstin`) appears in the �
 | Line `TotalAmount` | `QuotationLine.TotalAmount` (was `LineTotal`) |
 | Header `TaxPercent` | removed — tax is sum of line taxes |
 
+## Global search
+
+Authenticated users can search from the **navbar** or **`/Search?q=`** (GET). Queries must be **at least 2 characters** after trimming (enforced in the browser and on the server). Results are grouped (**products**, **customers**, **quotations**) with up to **10 matches per group** and total counts per group. Tenant data is scoped via existing `CompanyId` query filters.
+
+## Dashboard
+
+**`/Dashboard`** shows four KPI cards for the signed-in company:
+
+| Card | Definition |
+|------|------------|
+| Total products | Count of all products |
+| Active customers | Count where `Customer.IsActive` is true |
+| Quotations today | Quotations whose **`QuotationDateUtc`** falls on the current **UTC** calendar day |
+| Quotation value this month | Sum of `TotalAmount` for quotations with **`QuotationDateUtc`** in the current **UTC** month |
+
+> **Note:** `Quotation` has no `CreatedAtUtc` column yet; today/month KPIs use **`QuotationDateUtc`** until a future migration adds a created timestamp.
+
 ## Company settings
 
 | URL | Purpose |
@@ -171,7 +188,7 @@ Active agent branch: `cursor/c1-sme-erp`.
 - [x] Quotations create / list / detail
 - [x] Quotation PDF export (QuestPDF, settings-driven branding)
 - [x] Settings UI (company profile, GSTIN/PAN, terms/footer, brand color → UI + PDF)
-- [ ] Global search, dashboard KPIs
+- [x] Global search (2+ chars, grouped results) + dashboard KPIs
 - [ ] Two xUnit tests + `test-results.md`
 
 ## License

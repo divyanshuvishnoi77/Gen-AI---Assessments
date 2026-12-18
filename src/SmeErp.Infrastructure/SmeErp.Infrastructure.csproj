@@ -21,6 +21,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="SmeErp.Application.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\SmeErp.Application\SmeErp.Application.csproj" />
     <ProjectReference Include="..\SmeErp.Shared\SmeErp.Shared.csproj" />
   </ItemGroup>

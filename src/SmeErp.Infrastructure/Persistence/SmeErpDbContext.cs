@@ -56,9 +56,9 @@ public class SmeErpDbContext : IdentityDbContext<ApplicationUser>, IApplicationD
             entity.HasIndex(q => new { q.CompanyId, q.QuotationNumber }).IsUnique();
             entity.Property(q => q.QuotationNumber).HasMaxLength(32);
             entity.Property(q => q.Subtotal).HasPrecision(18, 2);
-            entity.Property(q => q.TaxPercent).HasPrecision(5, 2);
+            entity.Property(q => q.DiscountAmount).HasPrecision(18, 2);
             entity.Property(q => q.TaxAmount).HasPrecision(18, 2);
-            entity.Property(q => q.Total).HasPrecision(18, 2);
+            entity.Property(q => q.TotalAmount).HasPrecision(18, 2);
             entity.HasOne(q => q.Customer)
                 .WithMany()
                 .HasForeignKey(q => q.CustomerId)
@@ -69,7 +69,10 @@ public class SmeErpDbContext : IdentityDbContext<ApplicationUser>, IApplicationD
         builder.Entity<QuotationLine>(entity =>
         {
             entity.Property(l => l.UnitPrice).HasPrecision(18, 2);
-            entity.Property(l => l.LineTotal).HasPrecision(18, 2);
+            entity.Property(l => l.DiscountPercent).HasPrecision(5, 2);
+            entity.Property(l => l.GstPercent).HasPrecision(5, 2);
+            entity.Property(l => l.TaxAmount).HasPrecision(18, 2);
+            entity.Property(l => l.TotalAmount).HasPrecision(18, 2);
             entity.HasOne(l => l.Quotation)
                 .WithMany(q => q.Lines)
                 .HasForeignKey(l => l.QuotationId)

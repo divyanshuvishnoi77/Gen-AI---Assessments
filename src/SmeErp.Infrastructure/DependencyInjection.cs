@@ -6,7 +6,9 @@ using SmeErp.Application.Abstractions.Identity;
 using SmeErp.Application.Abstractions.Persistence;
 using SmeErp.Application.Catalog.Customers;
 using SmeErp.Application.Catalog.Products;
+using SmeErp.Application.Quotations;
 using SmeErp.Infrastructure.Catalog;
+using SmeErp.Infrastructure.Quotations;
 using SmeErp.Infrastructure.Identity;
 using SmeErp.Infrastructure.Persistence;
 
@@ -25,6 +27,7 @@ public static class DependencyInjection
         services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<ICustomerService, CustomerService>();
+        services.AddScoped<IQuotationService, QuotationService>();
 
         services.AddDbContext<SmeErpDbContext>(options =>
             options.UseSqlServer(connectionString));

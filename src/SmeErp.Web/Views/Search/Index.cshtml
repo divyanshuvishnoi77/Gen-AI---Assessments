@@ -1,0 +1,112 @@
+@model SmeErp.Web.Models.Search.SearchIndexViewModel
+@{
+    ViewData["Title"] = "Search";
+    var queryDisplay = Model.Query ?? string.Empty;
+}
+
+<h1 class="h3 mb-3 text-accent">Search</h1>
+
+<form asp-controller="Search" asp-action="Index" method="get" class="mb-4">
+    <div class="input-group">
+        <input class="form-control" type="search" name="q" value="@queryDisplay"
+               placeholder="Search products, customers, quotations (min. 2 characters)"
+               minlength="2" required aria-label="Search" />
+        <button class="btn btn-primary" type="submit">Search</button>
+    </div>
+    <div class="form-text">Enter at least 2 characters. Up to 10 matches per category.</div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+@if (Model.RequiresMinimumLength)
+{
+    <div class="alert alert-warning">@Model.Message</div>
+}
+else if (Model.HasSearched)
+{
+    @if (Model.TotalMatches == 0)
+    {
+        <div class="alert alert-secondary">No results found for &ldquo;@queryDisplay&rdquo;.</div>
+    }
+
+    <section class="mb-4">
+        <h2 class="h5">Products <span class="text-muted fs-6">(@Model.Products.MatchCount)</span></h2>
+        @if (Model.Products.Items.Count == 0)
+        {
+            <p class="text-muted mb-0">No products found for &ldquo;@queryDisplay&rdquo;.</p>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (var item in Model.Products.Items)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="fw-semibold">@item.Name</span>
+                            <span class="text-muted small ms-2">SKU @item.Sku</span>
+                            @if (!string.IsNullOrWhiteSpace(item.Barcode))
+                            {
+                                <span class="text-muted small ms-2">Barcode @item.Barcode</span>
+                            }
+                        </div>
+                        <a asp-controller="Products" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="mb-4">
+        <h2 class="h5">Customers <span class="text-muted fs-6">(@Model.Customers.MatchCount)</span></h2>
+        @if (Model.Customers.Items.Count == 0)
+        {
+            <p class="text-muted mb-0">No customers found for &ldquo;@queryDisplay&rdquo;.</p>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (var item in Model.Customers.Items)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="fw-semibold">@item.Name</span>
+                            @if (!string.IsNullOrWhiteSpace(item.Email))
+                            {
+                                <span class="text-muted small ms-2">@item.Email</span>
+                            }
+                        </div>
+                        <a asp-controller="Customers" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section class="mb-4">
+        <h2 class="h5">Quotations <span class="text-muted fs-6">(@Model.Quotations.MatchCount)</span></h2>
+        @if (Model.Quotations.Items.Count == 0)
+        {
+            <p class="text-muted mb-0">No quotations found for &ldquo;@queryDisplay&rdquo;.</p>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (var item in Model.Quotations.Items)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="fw-semibold">@item.QuotationNumber</span>
+                            <span class="text-muted small ms-2">@item.QuotationDateUtc.ToString("dd MMM yyyy")</span>
+                            <span class="text-muted small ms-2">@item.CustomerName</span>
+                            <span class="small ms-2">@item.TotalAmount.ToString("N2")</span>
+                        </div>
+                        <a asp-controller="Quotations" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+}

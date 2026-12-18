@@ -1,32 +1,52 @@
+@model SmeErp.Web.Models.Dashboard.DashboardIndexViewModel
 @{
     ViewData["Title"] = "Dashboard";
+    var monthLabel = DateTime.UtcNow.ToString("MMMM yyyy");
 }
 
 <div class="py-2">
-    <h1 class="h3">Dashboard</h1>
-    <p class="text-muted">Signed in. Product, customer, and quotation modules will appear here in upcoming milestones.</p>
+    <h1 class="h3 text-accent">Dashboard</h1>
+    <p class="text-muted">Key metrics for your company (tenant-scoped).</p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger">@Model.ErrorMessage</div>
+    }
+
     <div class="row g-3 mt-2">
-        <div class="col-md-4">
+        <div class="col-md-6 col-lg-3">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <h2 class="h6 text-uppercase text-muted">Products</h2>
-                    <p class="mb-0 small">Catalog list &amp; search — coming soon.</p>
+                    <h2 class="h6 text-uppercase text-muted">Total products</h2>
+                    <p class="display-6 mb-1">@Model.TotalProducts</p>
+                    <p class="mb-0 small text-muted">SKU catalog for your company</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-6 col-lg-3">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <h2 class="h6 text-uppercase text-muted">Customers</h2>
-                    <p class="mb-0 small">Customer directory — coming soon.</p>
+                    <h2 class="h6 text-uppercase text-muted">Active customers</h2>
+                    <p class="display-6 mb-1">@Model.TotalActiveCustomers</p>
+                    <p class="mb-0 small text-muted">Customers with <code>IsActive</code> enabled</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-6 col-lg-3">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body">
-                    <h2 class="h6 text-uppercase text-muted">Quotations</h2>
-                    <p class="mb-0 small">Create &amp; PDF — coming soon.</p>
+                    <h2 class="h6 text-uppercase text-muted">Quotations today</h2>
+                    <p class="display-6 mb-1">@Model.QuotationsToday</p>
+                    <p class="mb-0 small text-muted">By quotation date (UTC calendar day)</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-uppercase text-muted">Quotation value this month</h2>
+                    <p class="display-6 mb-1">@Model.QuotationValueThisMonth.ToString("N2")</p>
+                    <p class="mb-0 small text-muted">Sum of totals in @monthLabel (UTC)</p>
                 </div>
             </div>
         </div>

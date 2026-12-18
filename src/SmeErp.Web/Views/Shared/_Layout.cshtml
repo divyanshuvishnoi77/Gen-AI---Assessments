@@ -7,10 +7,11 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/SmeErp.Web.styles.css" asp-append-version="true" />
+    @await Component.InvokeAsync("CompanyBranding")
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-primary shadow-sm mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark app-accent shadow-sm mb-3">
             <div class="container-fluid">
                 <a class="navbar-brand fw-semibold" asp-area="" asp-controller="Home" asp-action="Index">SME ERP</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
@@ -27,8 +28,29 @@
                             <li class="nav-item">
                                 <a class="nav-link" asp-area="" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Products" asp-action="Index">Products</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Customers" asp-action="Index">Customers</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Quotations" asp-action="Index">Quotations</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Settings" asp-action="Index">Settings</a>
+                            </li>
                         }
                     </ul>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form class="d-flex me-3 my-2 my-sm-0" asp-controller="Search" asp-action="Index" method="get" role="search">
+                            <input class="form-control form-control-sm me-1" type="search" name="q"
+                                   placeholder="Search (min 2 chars)" minlength="2" required
+                                   aria-label="Global search" />
+                            <button class="btn btn-outline-light btn-sm" type="submit">Go</button>
+                        </form>
+                    }
                     <partial name="_LoginPartial" />
                 </div>
             </div>

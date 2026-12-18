@@ -12,15 +12,18 @@ public class QuotationsController : Controller
     private readonly IQuotationService _quotationService;
     private readonly ICustomerService _customerService;
     private readonly IProductService _productService;
+    private readonly IQuotationPdfService _quotationPdfService;
 
     public QuotationsController(
         IQuotationService quotationService,
         ICustomerService customerService,
-        IProductService productService)
+        IProductService productService,
+        IQuotationPdfService quotationPdfService)
     {
         _quotationService = quotationService;
         _customerService = customerService;
         _productService = productService;
+        _quotationPdfService = quotationPdfService;
     }
 
     public async Task<IActionResult> Index(int page = 1, CancellationToken cancellationToken = default)
@@ -90,6 +93,19 @@ public class QuotationsController : Controller
 
         TempData["Success"] = "Quotation created.";
         return RedirectToAction(nameof(Details), new { id = result.Value });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> DownloadPdf(int id, CancellationToken cancellationToken = default)
+    {
+        var result = await _quotationPdfService.GenerateAsync(id, cancellationToken);
+        if (!result.Succeeded || result.Value is null)
+        {
+            return NotFound();
+        }
+
+        var file = result.Value;
+        return File(file.Content, "application/pdf", file.FileName);
     }
 
     public async Task<IActionResult> Details(int id, CancellationToken cancellationToken = default)

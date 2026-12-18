@@ -47,7 +47,11 @@
                 <td>@q.QuotationDateUtc.ToString("dd MMM yyyy")</td>
                 <td>@q.Status</td>
                 <td class="text-end">@q.TotalAmount.ToString("N2")</td>
-                <td class="text-end"><a asp-action="Details" asp-route-id="@q.Id">Details</a></td>
+                <td class="text-end">
+                    <a asp-action="Details" asp-route-id="@q.Id">Details</a>
+                    <span class="text-muted mx-1">|</span>
+                    <a asp-action="DownloadPdf" asp-route-id="@q.Id">PDF</a>
+                </td>
             </tr>
         }
         </tbody>

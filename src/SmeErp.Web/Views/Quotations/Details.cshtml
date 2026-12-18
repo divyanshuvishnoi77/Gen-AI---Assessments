@@ -8,7 +8,10 @@
         <h1 class="h3 mb-1">@Model.QuotationNumber</h1>
         <p class="text-muted mb-0">@Model.CustomerName · @Model.Status</p>
     </div>
-    <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary" asp-action="DownloadPdf" asp-route-id="@Model.Id">Download PDF</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+    </div>
 </div>
 
 <dl class="row small">
